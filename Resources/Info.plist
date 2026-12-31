@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>CFBundleExecutable</key><string>GolosOpen</string>
+<key>CFBundleIdentifier</key><string>org.golosopen.dictation</string>
+<key>CFBundleName</key><string>Golos Open</string>
+<key>CFBundleDisplayName</key><string>Golos Open</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleShortVersionString</key><string>0.1.0</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>LSMinimumSystemVersion</key><string>12.0</string>
+<key>LSUIElement</key><true/>
+<key>NSMicrophoneUsageDescription</key><string>Golos Open records only during your explicitly enabled dictation session. When you release the selected key, audio is sent to Groq for transcription.</string>
+</dict></plist>
+

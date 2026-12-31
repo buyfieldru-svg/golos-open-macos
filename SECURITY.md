@@ -1,0 +1,10 @@
+# Security and privacy
+
+Report issues through the project’s public issue tracker only after it exists. Do not post API keys, recordings, dictation text, clipboard data, private file paths, or account details. For potential credential exposure, revoke the affected key in the provider's console.
+
+The app starts with cloud dictation disabled. It requires an explicit per-session confirmation and a key supplied by the user. There is no persistent key storage, telemetry, provider key-verification call, or automatic request retry. Microphone and Accessibility permissions are requested only as part of activation. The only remote service is Groq's documented transcription endpoint. Audio is held in a unique private temporary directory and is deleted before upload; cleanup failure prevents upload and new recording, disables cloud and keeps exact owned path identity for a retry. Normal quit is blocked while cleanup is pending; forced termination or a crash may leave temporary audio until operating-system cleanup. The provider receives the recording and processes it under its own terms.
+
+A recording and upload require a supported, editable AX text field, its window and matching foreground process, with Secure Input off. The app never reads AX value, selected text or title; it uses only identities, role/subrole and settable capability. AX focus notifications, workspace activation and periodic checks cancel on observed drift; focus is checked before upload and during insertion. If the exact target cannot be observed, the app fails closed. The app uses Unicode events, not clipboard access or program execution. AX runtime behavior across different host apps is not yet verified. To avoid accidentally exposing sensitive information, do not dictate credentials or private material.
+
+This is an initial source preview. Before releasing any binary, verify a compatible macOS toolchain, synthetic checks, actual permissions and a deliberately chosen test recording, and audit any newly added provider or clipboard feature. Never include real audio, shortcuts, tokens, logs or provider output in public issues, releases or test fixtures.
+
