@@ -1,0 +1,17 @@
+.build/
+.DS_Store
+*.app
+*.dmg
+*.log
+*.wav
+*.m4a
+*.mp3
+*.key
+*.pem
+.env
+.env.*
+!*example*
+settings/
+recordings/
+private/
+
